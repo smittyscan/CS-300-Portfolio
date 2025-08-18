@@ -1,0 +1,92 @@
+Runtime and Memory Analysis
+
+When comparing data structures in this course, two main factors stood out: runtime efficiency and memory usage.
+
+Vectors
+
+Access: O(1) average for retrieval using indexes
+
+Insertion/Deletion: O(n) when inserting or deleting in the middle, since elements must shift
+
+Memory: Allocated in contiguous blocks, which may cause overhead during resizing
+
+Linked Lists
+
+Access/Search: O(n) since traversal is sequential
+
+Insertion/Deletion: O(1) if node reference is known
+
+Memory: Requires extra storage for pointers, so less memory efficient than vectors
+
+Hash Tables
+
+Access/Insertion/Deletion: O(1) average runtime
+
+Worst Case: O(n) when collisions occur
+
+Memory: Requires more memory due to preallocated space and collision handling
+
+Binary Search Trees (BSTs)
+
+Access/Insertion/Deletion: O(log n) average when balanced
+
+Worst Case: O(n) if unbalanced
+
+Memory: Efficient overall, though each node stores left and right references
+
+Comparison
+
+Vectors: Best for fast, random access
+
+Linked Lists: Best for frequent insertions and deletions
+
+Hash Tables: Best for performance, but memory-heavy
+
+BSTs: Best for maintaining sorted order with balanced efficiency
+
+Runtime Analysis for loadCourses
+
+The worst-case runtime for loadCourses with n courses and p average prerequisites per course:
+
+Vector: O(n) — skips prerequisite validation, directly adds courses to the vector.
+
+Hash Table: O(n) — prerequisite validation uses O(1) hash lookups, with file reading and insertion still linear.
+
+BST: O(n²) — prerequisite validation requires linear search, even if the BST is balanced.
+
+Vector loadCourses
+Code	Cost	# Times Executes	Total Cost
+Open file, check errors	1	1	2
+For each line in file	1	n	n
+Split line, validate tokens	c	n	c·n
+Create Course, add to vector	1	n	2n
+Close file	1	1	1
+Total			c·n + 5n + 3 ≈ O(n)
+
+Hash Table loadCourses
+Code	Cost	# Times Executes	Total Cost
+Open file, check errors, init	1	1	3
+For each line in file	1	n	n
+Split line, validate tokens	c	n	c·n
+Create Course, add to temp list	1	n	2n
+For each course in temp list	1	n	n
+For each prerequisite	1	p·n	p·n
+Validate prerequisite (hash)	1	p·n	p·n
+Remove invalid prereqs	1	≤ p·n	≤ p·n
+Insert course to Hash Table	1	n	n
+Close file	1	1	1
+Total			c·n + p·n + 5n + 4 ≈ O(n)
+
+BST loadCourses
+Code	Cost	# Times Executes	Total Cost
+Open file, check errors, init	1	1	3
+For each line in file	1	n	n
+Split line, validate tokens	c	n	c·n
+Create Course, add to temp list	1	n	2n
+For each course in temp list	1	n	n
+For each prerequisite	1	p·n	p·n
+Validate prerequisite (linear)	n	p·n	p·n²
+Remove invalid prereqs	1	≤ p·n	≤ p·n
+Insert course to BST	log n	n	n·log n
+Close file	1	1	1
+Total			p·n² + c·n + n·log n + 5n + 4 ≈ O(n²)
